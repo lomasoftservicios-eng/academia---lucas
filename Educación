@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte IT - Lucas Ondo Nfono</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a2a6c; --accent: #f39c12; --success: #27ae60;
+            --bg: #f4f7f6; --card-bg: #ffffff; --text-color: #333; --danger: #e74c3c;
+        }
+        body.dark-mode {
+            --primary: #3498db; --bg: #121212; --card-bg: #1e1e1e; --text-color: #e0e0e0;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text-color); margin: 0; padding: 10px; display: flex; justify-content: center; transition: 0.3s; }
+        #main-content { display: none; }
+        .app-container { max-width: 850px; width: 100%; background: var(--card-bg); padding: 30px; border-radius: 15px; border-top: 8px solid var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin: 20px 0; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9em; }
+        .dark-mode-toggle { padding: 8px 15px; cursor: pointer; border-radius: 20px; border: 1px solid var(--primary); background: transparent; color: var(--primary); transition: 0.3s; }
+        .dark-mode-toggle:hover { background: var(--primary); color: white; }
+        .progress-bar-bg { width: 100%; height: 12px; background: #ddd; border-radius: 6px; overflow: hidden; margin: 15px 0; }
+        #progress-bar { width: 0%; height: 100%; background: var(--success); transition: 0.5s; }
+        .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+        .nav-btn { padding: 12px 10px; border: 1px solid #ddd; flex: 1 1 130px; background: var(--card-bg); color: var(--text-color); border-radius: 8px; cursor: pointer; font-size: 0.85em; transition: 0.2s; text-align: center; }
+        .nav-btn i { display: block; font-size: 1.4em; margin-bottom: 5px; }
+        .nav-btn.active { background: var(--primary); color: white; border-color: var(--primary); transform: scale(1.05); }
+        .content-section { display: none; line-height: 1.6; animation: fadeIn 0.4s; }
+        .content-section.active { display: block; }
+        .problem-card { background: rgba(231, 76, 60, 0.08); padding: 15px; border-radius: 8px; border-left: 5px solid var(--danger); margin: 10px 0; }
+        .solution-card { background: rgba(39, 174, 96, 0.08); padding: 15px; border-radius: 8px; border-left: 5px solid var(--success); margin: 10px 0; }
+        footer { margin-top: 40px; text-align: center; padding-top: 20px; border-top: 1px solid #ddd; font-size: 0.9em; color: #7f8c8d; }
+        .author-name { color: var(--primary); font-weight: bold; font-size: 1.1em; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div id="main-content" class="app-container">
+    <div class="header-top">
+        <span><i class="fas fa-user-circle"></i> Hola, <strong id="user-display">Usuario</strong></span>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Cambiar Tema</button>
+    </div>
+    
+    <header style="text-align:center">
+        <h1 style="margin-bottom: 5px;">Centro de Autoayuda IT</h1>
+        <p style="margin-top: 0; font-size: 0.95em; color: #7f8c8d;">Soluciones rápidas para el entorno administrativo</p>
+        <div class="progress-bar-bg"><div id="progress-bar"></div></div>
+    </header>
+
+    <nav class="nav-menu">
+        <button class="nav-btn" onclick="navegar(0)"><i class="fas fa-desktop"></i> El PC no va</button>
+        <button class="nav-btn" onclick="navegar(1)"><i class="fas fa-wifi"></i> Internet</button>
+        <button class="nav-btn" onclick="navegar(2)"><i class="fas fa-envelope"></i> Outlook</button>
+        <button class="nav-btn" onclick="navegar(3)"><i class="fas fa-file-excel"></i> Archivos</button>
+        <button class="nav-btn" onclick="navegar(4)"><i class="fas fa-shield-virus"></i> Seguridad</button>
+        <button class="nav-btn" onclick="navegar(5)"><i class="fas fa-headset"></i> Soporte</button>
+    </nav>
+
+    <div class="content-section">
+        <h2><i class="fas fa-microchip"></i> Fallos del Equipo</h2>
+        <div class="problem-card"><i class="fas fa-exclamation-triangle"></i> <strong>PC Bloqueado:</strong> El sistema no responde.</div>
+        <div class="solution-card"><i class="fas fa-lightbulb"></i> <strong>Solución:</strong> Mantén el botón de encendido 10 segundos. Si es el ratón, cámbialo de puerto USB.</div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-globe"></i> Internet y Red</h2>
+        <div class="problem-card"><i class="fas fa-unlink"></i> <strong>Sin conexión:</strong> No puedes navegar.</div>
+        <div class="solution-card"><i class="fas fa-tools"></i> <strong>Solución:</strong> Revisa el cable detrás del PC. Si usas Wi-Fi, desactívalo y actívalo de nuevo.</div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-at"></i> Correo y Outlook</h2>
+        <div class="problem-card"><i class="fas fa-hourglass-half"></i> <strong>Outlook lento:</strong> Tarda en abrir o enviar.</div>
+        <div class="solution-card"><i class="fas fa-broom"></i> <strong>Solución:</strong> Vacía la carpeta de elementos eliminados. Si se bloquea, usa <code>Ctrl+Alt+Supr</code>.</div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-copy"></i> Excel y Archivos</h2>
+        <div class="problem-card"><i class="fas fa-search"></i> <strong>Documento "perdido":</strong> No aparece en la carpeta.</div>
+        <div class="solution-card"><i class="fas fa-history"></i> <strong>Solución:</strong> Mira en "Acceso rápido" o usa la Papelera de Reciclaje si crees que lo borraste.</div>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-user-shield"></i> Ciberseguridad</h2>
+        <p>Tu seguridad es la de todos. No compartas contraseñas y bloquea el equipo al salir (<code>Win + L</code>).</p>
+        <button onclick="lanzarConfeti()" class="nav-btn" style="background:var(--success); color:white; width:100%; margin-top:10px; font-size:1.1em;">
+            <i class="fas fa-graduation-cap"></i> ¡He terminado la formación!
+        </button>
+    </div>
+
+    <div class="content-section">
+        <h2><i class="fas fa-phone-alt"></i> Soporte Directo</h2>
+        <div style="text-align:center; padding: 20px;">
+            <p>Si la solución básica no funcionó, contacta con Lucas:</p>
+            <a href="https://wa.me/555912181" target="_blank" class="nav-btn" style="background:#25D366; color:white; padding:15px; border-radius:30px; text-decoration:none; display:inline-block; font-weight:bold; width: 250px;">
+                <i class="fab fa-whatsapp"></i> Chat Soporte IT
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-code"></i> Aplicación diseñada por:<br>
+        <span class="author-name">Lucas Ondo Nfono</span><br>
+        <i class="fas fa-user-cog"></i> <em>Técnico en instalación y mantenimiento de ordenadores</em>
+    </footer>
+</div>
+
+<script>
+    const CLAVE_CORRECTA = "Socio2026";
+    let nombreUsuario = "";
+
+    function iniciar() {
+        if (sessionStorage.getItem('autorizado') === 'true') {
+            nombreUsuario = sessionStorage.getItem('nombre');
+            document.getElementById('user-display').innerText = nombreUsuario;
+            document.getElementById('main-content').style.display = 'block';
+            navegar(0);
+        } else {
+            let pass = prompt("🔐 Clave de acceso de la empresa:");
+            if (pass === CLAVE_CORRECTA) {
+                nombreUsuario = prompt("👤 Introduce tu nombre:");
+                if(!nombreUsuario) nombreUsuario = "Compañero/a";
+                sessionStorage.setItem('autorizado', 'true');
+                sessionStorage.setItem('nombre', nombreUsuario);
+                location.reload();
+            } else {
+                alert("❌ Acceso denegado.");
+                document.body.innerHTML = "<h1 style='text-align:center; margin-top:50px;'>⛔ Consulta con Lucas Ondo Nfono.</h1>";
+            }
+        }
+    }
+
+    let visitados = new Set();
+    function navegar(idx) {
+        const secs = document.querySelectorAll('.content-section');
+        const btns = document.querySelectorAll('.nav-btn');
+        secs.forEach(s => s.classList.remove('active'));
+        btns.forEach(b => b.classList.remove('active'));
+        secs[idx].classList.add('active');
+        btns[idx].classList.add('active');
+        visitados.add(idx);
+        actualizarProgreso();
+    }
+
+    function actualizarProgreso() {
+        let porc = Math.round((visitados.size / 6) * 100);
+        document.getElementById('progress-bar').style.width = porc + "%";
+    }
+
+    function lanzarConfeti() {
+        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        alert("¡Excelente, " + nombreUsuario + "! Manual completado con éxito.");
+    }
+
+    function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+    iniciar();
+</script>
+
+</body>
+</html>
